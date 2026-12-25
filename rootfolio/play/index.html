@@ -7,93 +7,7 @@
   <meta name="description" content="Rootfolio 3단계 사용 가이드: 3D 가족 숲 둘러보기, 사진·AI 에이전트로 기억 심기, 조부모님 큰 글씨 피드와 안전한 P2P 공유." />
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
   <link rel="stylesheet" href="../assets/navigation.css" />
-  <style>
-    :root {
-      --bg: #f5f9f4;
-      --surface: #fffdf8;
-      --border: rgba(45, 82, 54, 0.14);
-      --text: #1f3524;
-      --muted: #4c6452;
-      --accent: #2f7d4b;
-      --shadow: 0 12px 32px rgba(24, 54, 34, 0.08);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
-      line-height: 1.65;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 34px 18px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .page-head h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
-    .page-head p { margin: 0; color: var(--muted); }
-    .sequence {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .step-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 22px 12px;
-    }
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .step-head h2 { margin: 0; font-size: 1.15rem; }
-    .step-desc { margin: 0; padding: 0 22px 16px; color: var(--muted); font-size: 0.94rem; }
-    .step-img { display: block; width: 100%; height: auto; border-top: 1px solid var(--border); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .mode-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-    .mode-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .mode-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    footer {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 18px 40px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -108,33 +22,36 @@
     </div>
   </header>
 
-  <main>
-    <section class="page-head">
-      <h1>📖 3단계로 시작하는 Rootfolio</h1>
-      <p>복잡한 회원가입 없이 1분 만에 우리 가족의 숲을 만들고, 안전하게 기억을 나눌 수 있습니다.</p>
+  <main class="page-shell">
+    <section class="section-card">
+      <span class="section-kicker">Quick Start Guide</span>
+      <h1 style="margin:0 0 8px;font-size:clamp(1.6rem,3.2vw,2.15rem)">📖 3단계로 시작하는 Rootfolio</h1>
+      <p class="section-intro" style="margin-bottom:0">
+        회원가입 없이 앱을 켜자마자 역할(엄마·아빠 / 할머니·할아버지)을 선택하고, 1분 안에 우리 가족의 숲을 키워보세요.
+      </p>
     </section>
 
     <ol class="sequence">
       <li class="step-card">
         <div class="step-head">
           <span class="step-num">1</span>
-          <h2>우리 가족 나무 &amp; 반려동물 등록하기</h2>
+          <h2>우리 가족 나무 &amp; 산책하는 반려동물 등록하기</h2>
         </div>
         <p class="step-desc">
-          좌측 <strong>[+ 등록]</strong>에서 엄마·아빠(성목), 아이(묘목·새싹), 그리고 언덕을 산책하는 반려견·반려묘를 추가하세요.
-          <strong>⚙️ 설정</strong>에서 기억이 쌓일수록 자라는 <strong>가지 뼈대</strong>와 <strong>풍성한 숲</strong> 스타일을 자유롭게 바꿀 수 있습니다.
+          좌측 <strong>[+ 등록]</strong>에서 부모(성목), 아이(묘목·새싹), 그리고 언덕을 산책하는 반려견·반려묘를 추가하세요.
+          <strong>⚙️ 설정 → 🌳 숲·보기</strong>에서 기억이 쌓일수록 자라는 <strong>가지 뼈대</strong>와 <strong>풍성한 숲</strong> 스타일을 자유롭게 전환할 수 있습니다.
         </p>
-        <img src="./media/step-1-grove.png" alt="1단계: 3D 가족 숲과 산책하는 반려견 뭉치" class="step-img" loading="lazy" />
+        <img src="./media/step-1-grove.png" alt="1단계: 최신 Rootfolio 3D 가족 숲과 산책하는 반려견 뭉치" class="step-img" loading="lazy" />
       </li>
 
       <li class="step-card">
         <div class="step-head">
           <span class="step-num">2</span>
-          <h2>30초 기억 심기 &amp; 사진 바로 연결하기</h2>
+          <h2>30초 기억 심기 &amp; 기기 사진 바로 연결하기</h2>
         </div>
         <p class="step-desc">
           상단 <strong>[🌱 심기]</strong>에서 사진과 한 줄 메모를 남기면, GPS 위치정보와 기기 EXIF가 자동 제거되어 안전하게 저장됩니다.
-          평소 쓰시는 무료 AI 에이전트(피클·Gemini·ChatGPT)의 정리글을 붙여넣어 자동으로 채울 수도 있습니다.
+          기억 카드 안에서도 <strong>[🔄 다른 사진으로 바꾸기]</strong>로 언제든 사진을 연결할 수 있으며, 피클·Gemini·ChatGPT 정리글을 붙여넣어 자동으로 채울 수도 있습니다.
         </p>
         <img src="./media/step-2-memory.png" alt="2단계: 크레파스 우주선 그림 기억 카드 상세 보기" class="step-img" loading="lazy" />
       </li>
@@ -152,32 +69,35 @@
       </li>
     </ol>
 
-    <section>
-      <h2 style="margin:0 0 12px;font-size:1.22rem">🛡️ 안심하고 쓰는 4가지 보안 기능</h2>
-      <div class="cards">
-        <article class="mode-card">
+    <section class="section-card">
+      <span class="section-kicker">Safety &amp; Backup</span>
+      <h2>안심하고 쓰는 4가지 보안·백업 기능</h2>
+      <div class="feature-grid">
+        <article class="feature-item">
           <h3>🔒 4자리 PIN 앱 잠금</h3>
-          <p>공용 태블릿에서도 안전하게 화면을 잠글 수 있으며, PIN은 평문 저장 없이 PBKDF2-SHA256으로 해시 보관됩니다.</p>
+          <p>공용 태블릿에서도 화면을 잠글 수 있으며, PIN은 평문 저장 없이 PBKDF2-SHA256으로 안전하게 해시 보관됩니다.</p>
         </article>
-        <article class="mode-card">
+        <article class="feature-item">
           <h3>☁️ BYOS 암호화 볼트 (.rfvault)</h3>
-          <p>내 Google Drive·iCloud·USB에 파일명과 내용까지 AES-256-GCM으로 암호화된 백업 파일을 보관하고 복원합니다.</p>
+          <p>내 Google Drive·iCloud·USB에 파일명과 사진·내용까지 AES-256-GCM으로 암호화된 백업 파일을 보관하고 복원합니다.</p>
         </article>
-        <article class="mode-card">
+        <article class="feature-item">
           <h3>🌲 연간 가족 나이테 회고</h3>
           <p>AI 비용 없이 한 해의 기억을 Markdown 회고로 묶어주며, 외부 AI용 복사 시 연락처·이메일·주소를 자동 마스킹합니다.</p>
         </article>
-        <article class="mode-card">
+        <article class="feature-item">
           <h3>🚫 1클릭 기기 해지 &amp; 키 회전</h3>
-          <p>가족 기기를 분실해도 설정에서 즉시 연결을 해지하고 암호화 키를 회전해 새 기억 열람을 원천 차단합니다.</p>
+          <p>가족 기기를 분실해도 설정에서 즉시 연결을 해지하고 암호화 키를 회전해 이후 새 기억 열람을 원천 차단합니다.</p>
         </article>
       </div>
     </section>
 
-    <!-- Reserved YouTube trailer slot (activates automatically when video ID is added) -->
     <section class="trailer-slot" data-youtube-id="" hidden></section>
   </main>
 
-  <footer>© 2026 FamOps · Rootfolio</footer>
+  <footer class="site-footer">
+    <span>© 2026 FamOps · Rootfolio (<code>io.famops.rootfolio</code>)</span>
+    <span>문의: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></span>
+  </footer>
 </body>
 </html>

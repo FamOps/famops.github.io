@@ -4,174 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rootfolio — 함께 자라는 가족의 숲 | FamOps</title>
-  <meta name="description" content="과거의 가족 사진첩을 살아 숨 쉬는 3D 나무로. 중앙 서버 저장 0B, EXIF GPS 자동 제거, AES-256-GCM E2EE P2P 가족 공유를 지원하는 무료 로컬-퍼스트 가족 포트폴리오." />
+  <meta name="description" content="가족의 사진과 일상을 살아 숨 쉬는 3D 나무 숲으로 키우는 무료 로컬-퍼스트 가족 사진첩. 서버 데이터 수집 0B, EXIF GPS 자동 제거, AES-256-GCM E2EE P2P 공유." />
   <meta property="og:title" content="Rootfolio — 함께 자라는 가족의 숲" />
-  <meta property="og:description" content="A living family portfolio — turning everyday memories, photos, and milestones into a growing 3D forest with local-first E2EE P2P sharing." />
+  <meta property="og:description" content="A living 3D family forest — local-first memories, E2EE P2P sharing, and zero server tracking." />
   <meta property="og:image" content="https://famops.github.io/rootfolio/assets/feature-graphic.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="stylesheet" href="./assets/navigation.css" />
-  <style>
-    :root {
-      --bg: #f5f9f4;
-      --surface: #fffdf8;
-      --border: rgba(45, 82, 54, 0.14);
-      --text: #1f3524;
-      --muted: #4c6452;
-      --accent: #2f7d4b;
-      --accent-dark: #236139;
-      --amber: #d97706;
-      --shadow: 0 12px 32px rgba(24, 54, 34, 0.08);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
-      line-height: 1.65;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 36px 18px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .hero-icon {
-      width: 128px;
-      height: 128px;
-      border-radius: 28px;
-      box-shadow: 0 10px 24px rgba(47, 125, 75, 0.22);
-      flex-shrink: 0;
-    }
-    .hero-content { flex: 1; min-width: 260px; }
-    .kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: rgba(47, 125, 75, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-    .hero-sub-ko { margin: 0 0 4px; font-size: 1.04rem; font-weight: 600; color: var(--text); }
-    .hero-sub-en { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(47, 125, 75, 0.08);
-      color: var(--accent-dark);
-    }
-    .store-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
-    .store-btn {
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 11px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      min-height: 48px;
-    }
-    .store-primary { background: var(--accent); color: #ffffff; }
-    .store-primary:hover { background: var(--accent-dark); }
-    .store-upcoming {
-      background: #ffffff;
-      border: 1px dashed rgba(45, 82, 54, 0.28);
-      color: var(--muted);
-      cursor: default;
-    }
-    .store-upcoming small { font-size: 0.72rem; font-weight: 600; color: var(--amber); }
-    .banner-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .banner-wrap img { display: block; width: 100%; height: auto; }
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-    }
-    .section-card h2 { margin: 0 0 14px; font-size: 1.32rem; }
-    .whats-new-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
-    .whats-new-en { margin: 12px 0 0; font-size: 0.86rem; color: var(--muted); }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .feature-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .feature-item h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .feature-item p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .cta-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .cta-link:hover { border-color: var(--accent); color: var(--accent); }
-    footer {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 18px 40px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="./assets/site.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -186,89 +26,233 @@
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <img src="./assets/icon.svg" alt="Rootfolio 앱 아이콘" class="hero-icon" width="128" height="128" />
-      <div class="hero-content">
-        <span class="kicker">v0.1.0 · Free &amp; Local-First · io.famops.rootfolio</span>
-        <h1>Rootfolio</h1>
-        <p class="hero-sub-ko">가족의 일상과 사진을 살아 숨 쉬는 3D 나무 숲으로 키우는 무료 로컬 가족 사진첩</p>
-        <p class="hero-sub-en">A living 3D family forest — local-first memories, E2EE P2P sharing, and zero server tracking.</p>
-        <div class="tags">
-          <span class="tag">🌳 3D 가족 숲</span>
-          <span class="tag">🐾 산책하는 반려동물</span>
-          <span class="tag">🔒 서버 수집 0B</span>
-          <span class="tag">🛡️ EXIF GPS 자동 제거</span>
-          <span class="tag">👵 조부모 큰 글씨 피드</span>
-        </div>
-        <div class="store-links">
-          <a href="./play/" class="store-btn store-primary">📖 3단계 사용 가이드 보기</a>
-          <div class="store-btn store-upcoming">
-            <span>🤖 Android App (APK)</span>
-            <small>출시 준비 중 · Capacitor 빌드 완료</small>
-          </div>
-          <div class="store-btn store-upcoming">
-            <span>🍎 iOS / iPadOS App</span>
-            <small>App Store 출시 예정 · PWA 설치 지원</small>
+  <main class="page-shell">
+    <!-- Hero -->
+    <section class="hero-panel">
+      <div class="hero-top">
+        <img src="./assets/icon.svg" alt="Rootfolio 앱 아이콘" class="hero-icon" width="96" height="96" />
+        <div class="hero-copy">
+          <span class="version-pill">🌳 v0.1.0 · Free &amp; Local-First · io.famops.rootfolio</span>
+          <h1>가족의 기억이 살아 자라는 숲, Rootfolio</h1>
+          <p class="hero-lead">
+            외부 클라우드 서버에 사진을 맡기지 마세요. 우리 가족과 반려동물의 소중한 순간을 내 기기에서 3D 나무로 키우고, 종단간 암호화(E2EE)로 안전하게 나눕니다.
+          </p>
+          <p class="hero-lead-en">
+            A living 3D family portfolio — zero server storage, automatic EXIF/GPS stripping, and E2EE P2P sharing across generations.
+          </p>
+
+          <!-- Official-Style Standard App Store & Google Play Buttons (Disabled / Coming Soon) -->
+          <div class="store-row">
+            <a href="./play/" class="btn-primary-cta">📖 3단계 사용 가이드 보기</a>
+
+            <span class="store-badge-disabled" role="button" aria-disabled="true" title="App Store 출시 준비 중">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.55 2.89-1.36z"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">Download on the</span>
+                <span class="store-badge-main">App Store</span>
+              </span>
+              <span class="store-soon-tag">준비중</span>
+            </span>
+
+            <span class="store-badge-disabled" role="button" aria-disabled="true" title="Google Play 출시 준비 중">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#FBBC04" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                <path fill="#EA4335" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/>
+                <path fill="#4285F4" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">GET IT ON</span>
+                <span class="store-badge-main">Google Play</span>
+              </span>
+              <span class="store-soon-tag">준비중</span>
+            </span>
           </div>
         </div>
       </div>
+
+      <!-- Framed Live Product Screenshot (Latest Clean UI) -->
+      <div class="device-frame">
+        <div class="device-chrome">
+          <div class="device-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="device-url">Rootfolio · 100% Local-First 3D Family Forest</span>
+          <span class="device-url">🔒 0B Server</span>
+        </div>
+        <img src="./assets/feature-graphic.png" alt="Rootfolio 최신 3D 가족 숲 화면 — 가지 뼈대 나무 4그루와 언덕을 산책하는 반려견 뭉치" />
+      </div>
     </section>
 
-    <figure class="banner-wrap" style="margin:0">
-      <img src="./assets/feature-graphic.png" alt="Rootfolio 3D 가족 숲과 산책하는 반려견 뭉치 화면" />
-    </figure>
+    <!-- 4-Metric Trust Strip -->
+    <section class="trust-strip" aria-label="핵심 신뢰 지표">
+      <div class="trust-metric">
+        <span class="trust-value">0 Byte</span>
+        <span class="trust-label">개발사 서버 데이터 수집</span>
+        <span class="trust-sub">회원가입·광고·추적 SDK 없음</span>
+      </div>
+      <div class="trust-metric">
+        <span class="trust-value">AES-256</span>
+        <span class="trust-label">종단간 암호화 (E2EE)</span>
+        <span class="trust-sub">P2P 동기화 &amp; .rfvault 볼트</span>
+      </div>
+      <div class="trust-metric">
+        <span class="trust-value">100%</span>
+        <span class="trust-label">EXIF · GPS 자동 제거</span>
+        <span class="trust-sub">집·학교 위치정보 노출 원천 차단</span>
+      </div>
+      <div class="trust-metric">
+        <span class="trust-value">Offline</span>
+        <span class="trust-label">완전 오프라인 동작</span>
+        <span class="trust-sub">표준 Markdown · JSON 영구 소장</span>
+      </div>
+    </section>
 
+    <!-- Security & Privacy Trust Architecture -->
     <section class="section-card">
-      <h2>✨ 최신 새 소식 (What's New · v0.1.0)</h2>
-      <ul class="whats-new-list">
-        <li><strong>성장형 3D 가족 숲 &amp; 반려동물 꽃덤불</strong>: 기억이 쌓일수록 잎·꽃·열매가 피어나는 가지 뼈대 모드와 풍성한 숲 토글, 언덕을 산책하는 반려견·반려묘 지원</li>
-        <li><strong>무료 모바일 AI 에이전트 연동</strong>: 피클·Gemini·ChatGPT 정리글을 3단계 가이드로 30초 만에 자동 채우기 (사용자 확인 후 심기)</li>
-        <li><strong>조부모님 안심 큰 글씨 피드</strong>: 큰 글씨 모드, 한국어 음성 읽어주기(TTS), ❤️ 응원하기 및 댓글 지원</li>
-        <li><strong>철저한 프라이버시 &amp; 무료 E2EE 백업</strong>: EXIF GPS 자동 제거, 6자리 씨앗 코드 P2P 페어링, 키 회전, 4자리 PIN 잠금, <code>.rfvault</code> 암호화 백업</li>
-      </ul>
-      <p class="whats-new-en">
-        <strong>EN:</strong> v0.1.0 introduces the 3D living family forest with roaming pet companions, grandparent large-text Story Feed with Korean TTS, automatic EXIF/GPS stripping, AES-256-GCM E2EE P2P pairing &amp; key rotation, PBKDF2 PIN lock, and encrypted <code>.rfvault</code> BYOS backups.
+      <span class="section-kicker">Privacy &amp; Security by Design</span>
+      <h2>가족의 사진과 아이의 일상을 지키는 3단계 보안 구조</h2>
+      <p class="section-intro">
+        Rootfolio는 편리함을 위해 개인정보를 포기하지 않습니다. 사진이 기기에 들어오는 순간부터 가족과 나누는 순간까지 모든 단계가 로컬에서 암호화·정화됩니다.
       </p>
+      <div class="arch-grid">
+        <div class="arch-step">
+          <span class="arch-num">1</span>
+          <h3>내 기기 로컬 저장 &amp; EXIF 정화</h3>
+          <p>사진을 첨부하면 브라우저·앱 내부에서 즉시 GPS 위도·경도와 기기 시리얼을 제거한 뒤 표준 Markdown·JSON으로 저장합니다.</p>
+        </div>
+        <div class="arch-step">
+          <span class="arch-num">2</span>
+          <h3>아동 보호 가드레일 &amp; PIN 잠금</h3>
+          <p>자녀 나무는 기본 비공개/가족으로 고정되며, 외부 공개 시 2단계 경고를 거칩니다. 공용 태블릿은 PBKDF2-SHA256 4자리 PIN으로 잠글 수 있습니다.</p>
+        </div>
+        <div class="arch-step">
+          <span class="arch-num">3</span>
+          <h3>6자리 P2P 페어링 &amp; 키 회전</h3>
+          <p>10분 만료·3회 실패 잠금 씨앗 코드로 가족을 초대하고, 기기 분실 시 1클릭 해지 및 암호화 키 회전으로 이후 기억 열람을 원천 차단합니다.</p>
+        </div>
+      </div>
+      <div class="verify-bar">
+        ✅ 자동화 보안·암호화 검증 완료: 25개 보안 단위 테스트(EXIF 제거 · 프라이버시 누출 0건 · AES-256-GCM · 키 회전 · PBKDF2 PIN · PII 마스킹) 통과 · 외부 트래킹 요청 0건
+      </div>
     </section>
 
+    <!-- Product Comparison Table -->
     <section class="section-card">
-      <h2>🌿 주요 특징</h2>
+      <span class="section-kicker">Why Rootfolio</span>
+      <h2>기존 클라우드 사진첩과 무엇이 다른가요?</h2>
+      <p class="section-intro">
+        수만 장의 사진을 끝없이 쌓아두는 저장소가 아니라, 세대가 함께 보고 평생 소장하는 가족 이야기 숲입니다.
+      </p>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>일반 클라우드 앨범 / 메신저</th>
+              <th class="col-rootfolio">🌳 Rootfolio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>비용 및 구독료</td>
+              <td>용량 초과 시 매월 유료 구독 필요</td>
+              <td class="col-rootfolio">무료 · 서버 유지비 0원 (내 기기·BYOS 활용)</td>
+            </tr>
+            <tr>
+              <td>개인정보·사진 보관</td>
+              <td>기업 중앙 서버에 평문·메타데이터 보관</td>
+              <td class="col-rootfolio">개발사 서버 0B · 내 기기 로컬 + E2EE 암호화</td>
+            </tr>
+            <tr>
+              <td>집·학교 GPS 위치 노출</td>
+              <td>원본 파일 공유 시 촬영 위치 노출 위험</td>
+              <td class="col-rootfolio">첨부·내보내기 시 EXIF·GPS 100% 자동 제거</td>
+            </tr>
+            <tr>
+              <td>조부모님·어르신 사용성</td>
+              <td>복잡한 메뉴와 작은 글씨로 탐색 어려움</td>
+              <td class="col-rootfolio">큰 글씨 전용 이야기 피드 + 한국어 음성 읽어주기</td>
+            </tr>
+            <tr>
+              <td>데이터 영속성 (탈종속)</td>
+              <td>서비스 종료·계정 정지 시 기억 유실 위험</td>
+              <td class="col-rootfolio">평문 Markdown · JSON · .rfvault로 평생 소장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Core Product Pillars -->
+    <section class="section-card">
+      <span class="section-kicker">Product Features</span>
+      <h2>전 세대가 함께 즐기는 6가지 핵심 기능</h2>
+      <p class="section-intro">
+        아이의 그림부터 반려견의 산책, 조부모님의 응원 댓글까지 하나의 숲에 담깁니다.
+      </p>
       <div class="feature-grid">
         <article class="feature-item">
-          <h3>🌳 함께 자라는 3D 가족 나무</h3>
-          <p>부모(성목), 아이(묘목·새싹), 반려동물(꽃덤불과 산책 마스코트)이 한 언덕 위에서 기억과 함께 자랍니다.</p>
+          <h3>🌳 성장형 3D 가족 나무</h3>
+          <p>기억이 쌓일수록 가지 끝에 잎·꽃·열매가 하나씩 피어나는 <strong>가지 뼈대</strong> 모드와 <strong>풍성한 숲</strong> 모드를 언제든 전환할 수 있습니다.</p>
         </article>
         <article class="feature-item">
-          <h3>🔒 서버 보관 0B · 데이터 주권</h3>
-          <p>중앙 서버에 사진이나 개인정보를 올리지 않습니다. 모든 기록은 표준 Markdown과 JSON, 암호화 볼트로 내 기기에 남습니다.</p>
+          <h3>🐾 언덕을 산책하는 반려동물</h3>
+          <p>강아지·고양이·토끼·새를 가족으로 등록하면 꽃덤불과 함께 양지바른 언덕을 자유롭게 산책하며, 무지개다리 추모 아치도 지원합니다.</p>
         </article>
         <article class="feature-item">
-          <h3>🛡️ EXIF GPS 제거 &amp; 아동 보호</h3>
-          <p>사진 첨부·공유 시 집·학교 위치(GPS)를 자동 제거하며, 자녀 나무의 외부 공개 시 2단계 보호 경고를 제공합니다.</p>
+          <h3>👵 조부모님 큰 글씨 피드 &amp; TTS</h3>
+          <p>상단 <strong>📖 이야기</strong> 탭에서 큰 글씨 카드 피드, 한국어 음성 읽어주기(TTS), ❤️ 응원하기와 한 줄 댓글로 손주와 소통합니다.</p>
         </article>
         <article class="feature-item">
           <h3>🤖 무료 모바일 AI 에이전트 연동</h3>
-          <p>유료 구독 없이 평소 쓰는 피클·Gemini·ChatGPT로 정리한 가족 이야기를 1클릭으로 초안에 채울 수 있습니다.</p>
+          <p>유료 API 없이 평소 쓰는 피클·Gemini·ChatGPT에 1클릭 지침을 복사해 정리된 가족 이야기를 30초 만에 초안으로 채울 수 있습니다.</p>
         </article>
         <article class="feature-item">
-          <h3>🔗 E2EE P2P 가족 초대 &amp; 키 회전</h3>
-          <p>회원가입 없이 6자리 씨앗 코드(10분 만료)로 가족을 초대하고, 기기 분실 시 1클릭 해지 및 암호화 키 회전을 지원합니다.</p>
+          <h3>☁️ BYOS 암호화 볼트 (.rfvault)</h3>
+          <p>내 Google Drive·iCloud·USB에 파일명과 사진까지 암호화된 단일 볼트 파일을 보관해 기기를 바꿔도 안전하게 복원합니다.</p>
         </article>
         <article class="feature-item">
-          <h3>👵 조부모님 큰 글씨 &amp; 연간 나이테</h3>
-          <p>어르신도 편하게 보는 큰 글씨 이야기 피드, 음성 읽어주기, 그리고 연말에 한 해를 묶어주는 연간 나이테 회고를 제공합니다.</p>
+          <h3>🌲 연간 가족 나이테 회고</h3>
+          <p>한 해의 기억을 로컬에서 Markdown 회고 리포트로 묶어주며, 외부 AI로 다듬을 때는 연락처·이메일·주소를 자동 마스킹합니다.</p>
         </article>
       </div>
+    </section>
+
+    <!-- Technical Specs & Links -->
+    <section class="section-card">
+      <span class="section-kicker">Product Specifications</span>
+      <h2>지원 플랫폼 및 기술 사양</h2>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <strong>패키지 / 번들 ID</strong>
+          <span>io.famops.rootfolio</span>
+        </div>
+        <div class="spec-box">
+          <strong>현재 버전</strong>
+          <span>v0.1.0 (Free · Local-First)</span>
+        </div>
+        <div class="spec-box">
+          <strong>지원 환경</strong>
+          <span>Web PWA · Android · iOS / iPadOS</span>
+        </div>
+        <div class="spec-box">
+          <strong>표준 데이터 포맷</strong>
+          <span>Markdown · JSON · WebP · .rfvault</span>
+        </div>
+      </div>
+
       <div class="cta-row">
-        <a href="./play/" class="cta-link">📖 사용 가이드 보기</a>
+        <a href="./play/" class="cta-link">📖 3단계 사용 가이드</a>
         <a href="./privacy/" class="cta-link">🔒 개인정보처리방침 (한·영)</a>
         <a href="./support/" class="cta-link">💬 고객지원 &amp; FAQ</a>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <span>© 2026 FamOps · Rootfolio (<code>io.famops.rootfolio</code>)</span>
     <span>문의: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></span>
   </footer>

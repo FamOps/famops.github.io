@@ -7,54 +7,7 @@
   <meta name="description" content="Rootfolio(io.famops.rootfolio) 개인정보처리방침 — 서버 데이터 수집 0B, 로컬-퍼스트 저장, EXIF GPS 자동 제거, E2EE 암호화 안내 (한국어/English)." />
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
   <link rel="stylesheet" href="../assets/navigation.css" />
-  <style>
-    :root {
-      --bg: #f5f9f4;
-      --surface: #fffdf8;
-      --border: rgba(45, 82, 54, 0.14);
-      --text: #1f3524;
-      --muted: #4c6452;
-      --accent: #2f7d4b;
-      --shadow: 0 12px 32px rgba(24, 54, 34, 0.08);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
-      line-height: 1.7;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 34px 18px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .doc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 30px;
-      box-shadow: var(--shadow);
-    }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    h2 { margin: 22px 0 8px; font-size: 1.12rem; color: var(--accent); }
-    p, li { font-size: 0.94rem; }
-    .meta { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
-    .highlight {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(47, 125, 75, 0.08);
-      border: 1px solid rgba(47, 125, 75, 0.22);
-      font-weight: 600;
-    }
-    a { color: var(--accent); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -69,80 +22,87 @@
     </div>
   </header>
 
-  <main>
-    <article class="doc-card">
+  <main class="page-shell">
+    <article class="section-card">
+      <span class="section-kicker">Privacy Policy · Korean</span>
       <h1>🔒 개인정보처리방침 (한국어)</h1>
-      <p class="meta">
+      <p class="section-intro">
         앱 이름: <strong>Rootfolio</strong> · 패키지 ID: <code>io.famops.rootfolio</code> · 개발사: <strong>FamOps</strong> · 시행일: 2026-12-25
       </p>
-      <p class="highlight">
+      <div class="verify-bar" style="margin-top:0;margin-bottom:20px">
         Rootfolio는 100% 로컬-퍼스트(Local-First) · Zero-Knowledge 구조로 설계되었으며, 개발사(FamOps)의 서버로 사용자의 사진, 가족 정보, 위치정보 또는 개인정보를 단 1바이트도 수집·전송·저장하지 않습니다.
-      </p>
+      </div>
 
-      <h2>1. 수집하는 개인정보 항목</h2>
+      <h3>1. 수집하는 개인정보 항목</h3>
       <ul>
         <li><strong>개발사 서버 수집 항목: 없음 (0B)</strong> — 회원가입, 이메일, 전화번호, 기기 식별자, 광고 ID, 사용 로그(Analytics/Telemetry)를 일체 수집하지 않습니다.</li>
         <li><strong>광고 및 추적 SDK:</strong> 현재 빌드에는 제3자 광고 SDK 및 행동 추적 모듈이 포함되어 있지 않습니다.</li>
       </ul>
 
-      <h2>2. 기기 내 로컬 저장 및 사진·카메라 권한</h2>
+      <h3>2. 기기 내 로컬 저장 및 사진·카메라 권한</h3>
       <ul>
         <li>가족 구성원 정보, 기억 텍스트(Markdown/JSON), 사진 및 앱 잠금 PIN 해시(PBKDF2-SHA256)는 오직 사용자의 기기 내부에만 저장됩니다.</li>
         <li>사진첩 및 카메라 권한은 사용자가 직접 기억 카드에 사진을 첨부할 때만 사용되며, 첨부 및 내보내기 과정에서 <strong>GPS 위도·경도 및 기기 EXIF 메타데이터를 자동으로 제거</strong>합니다.</li>
       </ul>
 
-      <h2>3. 아동 개인정보 보호 및 P2P/BYOS 암호화</h2>
+      <h3>3. 아동 개인정보 보호 및 P2P/BYOS 암호화</h3>
       <ul>
         <li>자녀 나무(<code>role: "child"</code>)의 기본 공개 범위는 가족/비공개로 고정되며, 외부 공개 전환 시 2단계 경고 확인을 거칩니다.</li>
         <li>가족 간 P2P 동기화 및 사용자 개인 클라우드 백업(<code>.rfvault</code>)에는 <strong>AES-256-GCM 종단간 암호화(E2EE)</strong>가 적용되며, 비공개(<code>private</code>) 기억은 공유 대상에서 원천 제외됩니다.</li>
       </ul>
 
-      <h2>4. 데이터 보관, 오프라인 사용 및 삭제 방법</h2>
+      <h3>4. 데이터 보관, 오프라인 사용 및 삭제 방법</h3>
       <ul>
         <li>Rootfolio는 인터넷 연결 없이도 100% 오프라인으로 동작합니다.</li>
         <li>사용자는 언제든 앱을 삭제하거나 브라우저 데이터를 초기화하여 기기 내 모든 데이터를 즉시 완전히 삭제할 수 있습니다.</li>
       </ul>
 
-      <h2>5. 개인정보 보호 문의처</h2>
+      <h3>5. 개인정보 보호 문의처</h3>
       <p>개발사: FamOps · 이메일: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></p>
     </article>
 
-    <article class="doc-card" lang="en">
+    <article class="section-card" lang="en">
+      <span class="section-kicker">Privacy Policy · English</span>
       <h1>🔒 Privacy Policy (English)</h1>
-      <p class="meta">
+      <p class="section-intro">
         App Name: <strong>Rootfolio</strong> · Bundle / Package ID: <code>io.famops.rootfolio</code> · Developer: <strong>FamOps</strong> · Effective Date: 2026-12-25
       </p>
-      <p class="highlight">
+      <div class="verify-bar" style="margin-top:0;margin-bottom:20px">
         Rootfolio is built with a 100% Local-First, Zero-Knowledge architecture. FamOps does NOT collect, transmit, store, or sell any personal data, family photos, location metadata, or analytics on any developer server.
-      </p>
+      </div>
 
-      <h2>1. Data Collection</h2>
+      <h3>1. Data Collection</h3>
       <ul>
         <li><strong>Data Collected by FamOps: None (0 bytes).</strong> No account registration, email, phone number, advertising ID, or telemetry/analytics SDK is used.</li>
         <li><strong>Third-Party Tracking:</strong> No advertising or third-party analytics SDKs are included in the current build.</li>
       </ul>
 
-      <h2>2. Local Storage &amp; Device Permissions</h2>
+      <h3>2. Local Storage &amp; Device Permissions</h3>
       <ul>
         <li>All family trees, Markdown/JSON memories, photos, and optional 4-digit PIN hashes (PBKDF2-SHA256) remain strictly on the user's device.</li>
         <li>Photo Library and Camera permissions are used solely when you choose to attach photos to a memory. Rootfolio automatically strips <strong>GPS coordinates and camera EXIF metadata</strong> on attachment and export.</li>
       </ul>
 
-      <h2>3. Children's Privacy &amp; End-to-End Encryption</h2>
+      <h3>3. Children's Privacy &amp; End-to-End Encryption</h3>
       <ul>
         <li>Child trees (<code>role: "child"</code>) default to <code>family</code>/<code>private</code> visibility and require an explicit two-step confirmation before switching to <code>public</code>.</li>
         <li>Peer-to-peer family sharing and Bring-Your-Own-Storage vault exports (<code>.rfvault</code>) are protected with <strong>AES-256-GCM end-to-end encryption</strong>, and <code>private</code> memories are strictly excluded from shared exports.</li>
       </ul>
 
-      <h2>4. Offline Use &amp; Data Deletion</h2>
+      <h3>4. Offline Use &amp; Data Deletion</h3>
       <ul>
         <li>Rootfolio works fully offline without requiring an internet connection.</li>
         <li>You may delete all local data at any time by uninstalling the app or clearing your browser's site data.</li>
       </ul>
 
-      <h2>5. Contact</h2>
+      <h3>5. Contact</h3>
       <p>Developer: FamOps · Support Email: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></p>
     </article>
   </main>
+
+  <footer class="site-footer">
+    <span>© 2026 FamOps · Rootfolio (<code>io.famops.rootfolio</code>)</span>
+    <span>문의: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></span>
+  </footer>
 </body>
 </html>

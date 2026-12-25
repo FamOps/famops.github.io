@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25",
+  "notices": [
+    {
+      "id": "rootfolio-launch-v010",
+      "icon": "🌳",
+      "action": "guide",
+      "juniorSafe": true,
+      "expiresAt": "2027-12-31T23:59:59Z",
+      "copy": {
+        "ko": "Rootfolio v0.1.0 공개! 3D 가족 숲, 산책하는 반려동물, 조부모 큰 글씨 피드, E2EE P2P 공유를 무료로 만나보세요.",
+        "en": "Rootfolio v0.1.0 is here! Grow your 3D living family forest with local-first E2EE P2P sharing and zero server tracking."
+      }
+    }
+  ]
+}

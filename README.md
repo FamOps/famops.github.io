@@ -16,7 +16,16 @@
 
 ---
 
-### 2. 🎓 Kids English Studio (키즈 AI 에듀테크)
+### 2. 🌳 Rootfolio (함께 자라는 가족의 숲)
+> 🔗 **[Rootfolio 공식 홈페이지 바로가기](https://famops.github.io/rootfolio/)**
+
+- 🌳 **3D 가족 숲 & 반려동물**: 기억이 쌓일수록 자라는 나무와 산책하는 강아지·고양이
+- 🔒 **서버 수집 0B · E2EE 보안**: EXIF GPS 자동 제거, 6자리 씨앗 코드 P2P 페어링, `.rfvault` 암호화 백업
+- 👵 **조부모 큰 글씨 피드 & AI 연동**: 한국어 TTS 읽어주기, 피클·Gemini 정리글 자동 채우기
+
+---
+
+### 3. 🎓 Kids English Studio (키즈 AI 에듀테크)
 > 🚧 **[서비스 소개 페이지 준비 중 (엔진 개발 진행 중)]**
 
 - 📖 **Personalized AI Storybook**: 아동 일상 메모를 A1~A2 맞춤 영어 동화 및 세로 스크롤 웹툰으로 생성

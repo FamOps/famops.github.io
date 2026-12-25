@@ -417,8 +417,34 @@ body {
 }
 
 .feature-item h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rf-site-icon {
+  display: inline-block;
+  vertical-align: -0.16em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.btn-primary-cta .rf-site-icon {
+  color: #ffffff;
+}
+
+.feature-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .feature-item p {

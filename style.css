@@ -20,6 +20,10 @@
   --brand-purple-hover: #6d28d9;
   --brand-purple-light: #f5f3ff;
 
+  --brand-amber: #d97706;
+  --brand-amber-hover: #b45309;
+  --brand-amber-light: #fffbeb;
+
   --badge-live-bg: #ecfdf5;
   --badge-live-text: #059669;
 
@@ -202,6 +206,16 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
+/* Family Board Lounge Card Accent */
+.brand-card-board {
+  border: 1.5px solid rgba(217, 119, 6, 0.28);
+}
+
+.brand-card-board:hover {
+  border-color: var(--brand-amber);
+  box-shadow: var(--shadow-lg);
+}
+
 .card-badge-row {
   display: flex;
   align-items: center;
@@ -225,6 +239,11 @@ body {
 .badge-kids-tag {
   background: var(--brand-purple-light);
   color: var(--brand-purple);
+}
+
+.badge-board-tag {
+  background: var(--brand-amber-light);
+  color: var(--brand-amber);
 }
 
 .badge-live-pulse {
@@ -304,6 +323,10 @@ body {
   color: var(--brand-purple);
 }
 
+.brand-card-board .brand-card-tagline {
+  color: var(--brand-amber);
+}
+
 .brand-card-desc {
   font-size: 0.95rem;
   color: var(--text-sub);
@@ -339,6 +362,12 @@ body {
 .brand-card-kids .sub-feature-pill:hover {
   background: #ffffff;
   border-color: rgba(124, 58, 237, 0.4);
+  transform: translateY(-2px);
+}
+
+.brand-card-board .sub-feature-pill:hover {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.45);
   transform: translateY(-2px);
 }
 
@@ -388,6 +417,45 @@ body {
   background: var(--brand-blue-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+}
+
+.btn-launch-brand.btn-board {
+  background: var(--brand-amber);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.32);
+}
+
+.btn-launch-brand.btn-board:hover {
+  background: var(--brand-amber-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.42);
+}
+
+.brand-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.brand-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.brand-quick-link:hover {
+  color: var(--brand-amber-hover);
+  border-color: rgba(217, 119, 6, 0.45);
+  background: var(--brand-amber-light);
 }
 
 .btn-launch-brand.btn-kids-dev {
